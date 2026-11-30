@@ -1,7 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import TransactionForm from '../components/transactform/TransactionForm'
 import { useTransactions } from '../context/TransactionsContext'
-import './AddTransaction.css'
 
 function AddTransaction() {
   const { addTransaction } = useTransactions()
@@ -17,7 +16,7 @@ function AddTransaction() {
   }
 
   return (
-    <div className="add-page">
+    <div className="mx-auto w-full max-w-xl">
       <TransactionForm onAdd={handleAdd} />
     </div>
   )

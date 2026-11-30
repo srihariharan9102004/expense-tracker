@@ -12,6 +12,7 @@ import saved from './model.json'
 import { tokenize } from './nlp'
 import { loadClassifier, predict } from './classifier'
 import { formatRupees } from '../utils'
+import { validate } from '../validate'
 
 const intentModel = loadClassifier(saved.intent)
 const categoryModel = loadClassifier(saved.category)
@@ -107,6 +108,13 @@ function addTransaction(text, { transactions }, type) {
   const date = new Date()
   if (tokenize(text).includes('yesterday')) date.setDate(date.getDate() - 1)
   const data = { title, amount, type, category, date: date.toLocaleDateString('en-CA') }
+
+  // same rules as the form (title length, amount limit ...), so nothing wrong is saved
+  const problems = validate({ ...data, amount: String(data.amount) })
+  const firstProblem = Object.values(problems)[0]
+  if (firstProblem) {
+    return { reply: `I could not add that. ${firstProblem}.` }
+  }
 
   let reply = `Added ${type} ${formatRupees(amount)} - ${title} (${category}).`
   if (unsure) reply += ` I was not sure about the category, so I used Shopping.`
