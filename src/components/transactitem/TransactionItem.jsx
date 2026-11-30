@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import Badge from '../badge/Badge'
-import { useTransactions } from '../../context/TransactionsContext'
+import { useDispatch } from 'react-redux'
+import { deleteTransaction } from '../../features/transactions/transactionsSlice'
 import { formatRupees, formatDate } from '../../utils'
 
 function TransactionItem({ id, title, category, date, amount, type }) {
-  const { deleteTransaction } = useTransactions()
+  const dispatch = useDispatch()
   const isIncome = type === 'income'
 
   return (
@@ -30,7 +31,7 @@ function TransactionItem({ id, title, category, date, amount, type }) {
         type="button"
         className="cursor-pointer px-2 py-1.5 text-base font-semibold text-muted hover:text-expense md:px-2.5 md:text-lg"
         aria-label={`Delete ${title}`}
-        onClick={() => deleteTransaction(id)}
+        onClick={() => dispatch(deleteTransaction(id))}
       >
         X
       </button>

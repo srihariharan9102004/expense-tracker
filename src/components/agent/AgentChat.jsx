@@ -1,8 +1,11 @@
 import { useState, useRef, useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import { runAgent } from '../../agent/agent'
-import { useTransactions } from '../../context/TransactionsContext'
-import { filters } from '../../data'
+import { addTransaction, deleteTransaction } from '../../features/transactions/transactionsSlice'
+import { selectAllTransactions } from '../../features/transactions/transactionsSelectors'
+import { setCategory, clearFilters } from '../../features/filters/filtersSlice'
+import { categoryFilters } from '../../data'
 
 const EXAMPLES = ['Spent 300 on pizza', 'Highest spend', 'How much money used?', 'Delete lunch']
 
@@ -12,7 +15,8 @@ const WELCOME = {
 }
 
 function AgentChat() {
-  const { transactions, addTransaction, deleteTransaction, setFilter } = useTransactions()
+  const dispatch = useDispatch()
+  const transactions = useSelector(selectAllTransactions)
   const navigate = useNavigate()
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
@@ -29,14 +33,14 @@ function AgentChat() {
     if (clean === '') return
 
     // 1. the trained model works out what to do
-    const result = runAgent(clean, { transactions, filters })
+    const result = runAgent(clean, { transactions, filters: categoryFilters })
 
-    // 2. do the action on the shared data (the context owns it)
+    // 2. do the action by dispatching to the store
     const action = result.action
-    if (action && action.type === 'add') addTransaction(action.data)
-    if (action && action.type === 'delete') deleteTransaction(action.id)
+    if (action && action.type === 'add') dispatch(addTransaction(action.data))
+    if (action && action.type === 'delete') dispatch(deleteTransaction(action.id))
     if (action && action.type === 'filter') {
-      setFilter(action.value)
+      dispatch(action.value === 'All' ? clearFilters() : setCategory(action.value))
       navigate('/transactions') // the filter is shown on the list page
     }
 

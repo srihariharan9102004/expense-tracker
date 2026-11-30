@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useTransactions } from '../../context/TransactionsContext'
-import useTotals from '../../hooks/useTotals'
+import { useSelector } from 'react-redux'
+import { selectTotals, selectIsLoading } from '../../features/transactions/transactionsSelectors'
 import { categories } from '../../data'
 import { validate } from '../../validate'
 import { getToday } from '../../utils'
@@ -24,8 +24,8 @@ function FieldError({ id, message }) {
 }
 
 function TransactionForm({ onAdd }) {
-  const { transactions, loading } = useTransactions()
-  const { balance } = useTotals(transactions)
+  const { balance } = useSelector(selectTotals)
+  const loading = useSelector(selectIsLoading)
 
   const [form, setForm] = useState(getEmptyForm)
   const [errors, setErrors] = useState({})

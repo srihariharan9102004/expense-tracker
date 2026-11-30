@@ -1,11 +1,10 @@
-import { useTransactions } from '../../context/TransactionsContext'
-import useTotals from '../../hooks/useTotals'
+import { useSelector } from 'react-redux'
+import { selectTotals } from '../../features/transactions/transactionsSelectors'
 import SummaryCard from './SummaryCard'
 
 // the three cards: income, expense and balance
 function SummaryCards() {
-  const { transactions } = useTransactions()
-  const { income, expense, balance } = useTotals(transactions)
+  const { income, expense, balance } = useSelector(selectTotals)
 
   return (
     <section className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">

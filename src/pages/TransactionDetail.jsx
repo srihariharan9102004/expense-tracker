@@ -1,8 +1,9 @@
+import { useDispatch, useSelector } from 'react-redux'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import Badge from '../components/badge/Badge'
 import PageMessage from '../components/pagemessage/PageMessage'
-import { useTransactions } from '../context/TransactionsContext'
-import useTransactionById from '../hooks/useTransactionById'
+import { deleteTransaction } from '../features/transactions/transactionsSlice'
+import { selectTransactionById, selectIsLoading } from '../features/transactions/transactionsSelectors'
 import { formatRupees, formatDate } from '../utils'
 
 // the white card used by this page
@@ -12,12 +13,14 @@ const cardStyle =
 function TransactionDetail() {
   const { id } = useParams() // the :id from the URL
   const navigate = useNavigate()
-  const { deleteTransaction } = useTransactions()
-  const { transaction, loading, error } = useTransactionById(id)
+  const dispatch = useDispatch()
+  const transaction = useSelector((state) => selectTransactionById(state, id))
+  const loading = useSelector(selectIsLoading)
 
   async function handleDelete() {
-    const deleted = await deleteTransaction(transaction.id)
-    if (deleted) {
+    const result = await dispatch(deleteTransaction(transaction.id))
+    // go back to the list only when the server really deleted it
+    if (deleteTransaction.fulfilled.match(result)) {
       navigate('/transactions')
     }
   }
@@ -26,11 +29,8 @@ function TransactionDetail() {
     return <PageMessage>Loading...</PageMessage>
   }
 
-  if (error) {
-    return <PageMessage>{error}</PageMessage>
-  }
-
-  if (transaction === null) {
+  // the list is loaded, but there is no transaction with this id
+  if (!transaction) {
     return (
       <section className={cardStyle}>
         <h2 className="text-xl font-bold md:text-2xl">Transaction not found</h2>

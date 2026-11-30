@@ -1,6 +1,6 @@
 # Expense Tracker
 
-React + Vite expense tracker with React Router (Phase 4), Context + custom hooks (Phase 5), form validation + Tailwind CSS (Phase 6), an API (json-server) and a small AI
+React + Vite expense tracker with React Router (Phase 4), Redux Toolkit (Phase 7), form validation + Tailwind CSS (Phase 6), an API (json-server) and a small AI
 assistant (bottom right) that runs on a model trained from scratch.
 
 ## Run it (two terminals)
@@ -21,13 +21,19 @@ The API address is in the `.env` file (`VITE_API_URL`).
 | `/add` | `pages/AddTransaction.jsx` | add form, then goes to the list |
 | anything else | `pages/NotFound.jsx` | 404 page |
 
-## Context and hooks (Phase 5)
+## Redux Toolkit (Phase 7)
+The shared state lives in one Redux store (`src/store/store.js`).
+
 | File | What it does |
 |---|---|
-| `context/TransactionsContext.jsx` | Provider + `useTransactions()`: transactions, addTransaction, deleteTransaction, loading, error, filter |
-| `hooks/useTotals.js` | `useTotals(transactions)` returns income, expense, balance and categoryTotals |
-| `hooks/useLocalStorage.js` | like useState, but saved in localStorage (remembers the selected filter) |
-| `hooks/useTransactionById.js` | loads one transaction by id for the detail page |
+| `store/store.js` | `configureStore` with two slices. Saves the filters to localStorage when they change. |
+| `features/transactions/transactionsSlice.js` | The list, `status` (idle / loading / succeeded / failed), `error`, and the thunks `fetchTransactions`, `addTransaction`, `deleteTransaction` (they call json-server). |
+| `features/transactions/transactionsSelectors.js` | `selectTotals`, `selectCategoryTotals`, `selectFilteredTransactions`, `selectMonthlyTotals` and small selectors. |
+| `features/filters/filtersSlice.js` | The selected category and type: `setCategory`, `setType`, `clearFilters`. |
+| `hooks/useLocalStorage.js` | A helper hook (kept for later use). |
+
+Pages read data with `useSelector` and change it with `useDispatch`. Form fields and form errors stay in local `useState`.
+Install the Redux DevTools browser extension to see the actions, for example `transactions/addTransaction/pending`.
 
 ## Form validation (Phase 6)
 `src/validate.js` has `validate(form)`, which returns an object with one message per wrong field.

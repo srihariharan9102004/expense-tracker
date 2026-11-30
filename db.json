@@ -81,12 +81,12 @@
       "id": 10
     },
     {
-      "title": "Petrol",
-      "amount": 2000,
-      "type": "expense",
-      "category": "Travel",
-      "date": "2026-11-28",
-      "id": 11
+      "title": "Have food business",
+      "amount": 500,
+      "type": "income",
+      "category": "Salary",
+      "date": "2026-11-30",
+      "id": 12
     }
   ]
 }

@@ -1,13 +1,20 @@
+import { useSelector } from 'react-redux'
 import SummaryCards from '../components/summary/SummaryCards'
 import Badge from '../components/badge/Badge'
 import PageMessage from '../components/pagemessage/PageMessage'
-import { useTransactions } from '../context/TransactionsContext'
-import useTotals from '../hooks/useTotals'
-import { formatRupees } from '../utils'
+import {
+  selectTotals,
+  selectCategoryTotals,
+  selectMonthlyTotals,
+  selectIsLoading,
+} from '../features/transactions/transactionsSelectors'
+import { formatRupees, formatMonth } from '../utils'
 
 function Reports() {
-  const { transactions, loading } = useTransactions()
-  const { expense, categoryTotals } = useTotals(transactions)
+  const { expense } = useSelector(selectTotals)
+  const categoryTotals = useSelector(selectCategoryTotals)
+  const monthlyTotals = useSelector(selectMonthlyTotals)
+  const loading = useSelector(selectIsLoading)
 
   if (loading) {
     return <PageMessage>Loading...</PageMessage>
@@ -46,6 +53,32 @@ function Reports() {
                 </li>
               )
             })}
+          </ul>
+        )}
+      </section>
+
+      <section className="rounded-card border border-line bg-white p-4 md:p-7.5">
+        <h2 className="mb-2 text-lg font-bold md:mb-3 md:text-2xl">Monthly totals</h2>
+
+        {monthlyTotals.length === 0 ? (
+          <p className="py-8 text-center text-muted">No transactions yet</p>
+        ) : (
+          <ul>
+            {monthlyTotals.map((m) => (
+              <li key={m.month} className="border-b border-line py-3 last:border-b-0 md:py-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium md:text-lg">{formatMonth(m.month)}</span>
+                  <span className={`text-base font-bold md:text-xl ${m.balance < 0 ? 'text-expense' : 'text-ink'}`}>
+                    {formatRupees(m.balance)}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs text-muted md:text-sm">
+                  Income <span className="font-medium text-income">{formatRupees(m.income)}</span>
+                  {' · '}
+                  Expense <span className="font-medium text-expense">{formatRupees(m.expense)}</span>
+                </p>
+              </li>
+            ))}
           </ul>
         )}
       </section>

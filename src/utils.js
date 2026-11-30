@@ -22,3 +22,8 @@ export function getToday() {
 export function getMonthLabel() {
   return new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
 }
+
+// "2026-11" -> "November 2026"
+export function formatMonth(monthKey) {
+  return new Date(monthKey + '-01T00:00:00').toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
+}

@@ -1,14 +1,16 @@
+import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import SummaryCards from '../components/summary/SummaryCards'
 import TransactionItem from '../components/transactitem/TransactionItem'
 import PageMessage from '../components/pagemessage/PageMessage'
-import { useTransactions } from '../context/TransactionsContext'
+import { selectAllTransactions, selectIsLoading } from '../features/transactions/transactionsSelectors'
 
 // how many latest transactions to show on the home page
 const RECENT_COUNT = 3
 
 function Home() {
-  const { transactions, loading } = useTransactions()
+  const transactions = useSelector(selectAllTransactions)
+  const loading = useSelector(selectIsLoading)
 
   if (loading) {
     return <PageMessage>Loading...</PageMessage>

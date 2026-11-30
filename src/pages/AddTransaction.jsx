@@ -1,18 +1,22 @@
+import { useDispatch } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
 import TransactionForm from '../components/transactform/TransactionForm'
-import { useTransactions } from '../context/TransactionsContext'
+import { addTransaction } from '../features/transactions/transactionsSlice'
 
 function AddTransaction() {
-  const { addTransaction } = useTransactions()
+  const dispatch = useDispatch()
   const navigate = useNavigate()
 
-  // save the transaction, then go to the list page
+  // save the transaction with the thunk, then go to the list page.
+  // unwrap() gives the saved data, or throws an error if the server failed.
   async function handleAdd(data) {
-    const saved = await addTransaction(data)
-    if (saved) {
+    try {
+      await dispatch(addTransaction(data)).unwrap()
       navigate('/transactions')
+      return true
+    } catch {
+      return false // the error message is shown at the top of the page
     }
-    return saved
   }
 
   return (

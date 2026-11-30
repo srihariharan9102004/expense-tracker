@@ -10,14 +10,6 @@ export async function getTransactions() {
   return response.json()
 }
 
-// one transaction by id. Returns null when the id does not exist.
-export async function getTransaction(id) {
-  const response = await fetch(`${API_URL}/transactions/${id}`)
-  if (response.status === 404) return null
-  if (!response.ok) throw new Error('Could not load the transaction')
-  return response.json()
-}
-
 // the server gives the new transaction its id
 export async function addTransaction(data) {
   const response = await fetch(`${API_URL}/transactions`, {

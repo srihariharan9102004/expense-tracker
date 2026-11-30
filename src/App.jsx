@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import { Routes, Route } from 'react-router-dom'
 import Header from './components/header/Header'
 import AgentChat from './components/agent/AgentChat'
@@ -7,11 +9,18 @@ import TransactionDetail from './pages/TransactionDetail'
 import AddTransaction from './pages/AddTransaction'
 import Reports from './pages/Reports'
 import NotFound from './pages/NotFound'
-import { useTransactions } from './context/TransactionsContext'
+import { fetchTransactions } from './features/transactions/transactionsSlice'
+import { selectError } from './features/transactions/transactionsSelectors'
 import { getMonthLabel } from './utils'
 
 function App() {
-  const { error } = useTransactions()
+  const dispatch = useDispatch()
+  const error = useSelector(selectError)
+
+  // load the list from the API when the app starts
+  useEffect(() => {
+    dispatch(fetchTransactions())
+  }, [dispatch])
 
   return (
     <div className="flex min-h-screen flex-col">

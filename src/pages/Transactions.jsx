@@ -1,19 +1,18 @@
+import { useSelector } from 'react-redux'
 import TransactionList from '../components/transactlist/TransactionList'
 import PageMessage from '../components/pagemessage/PageMessage'
-import { useTransactions } from '../context/TransactionsContext'
+import { selectFilteredTransactions, selectIsLoading } from '../features/transactions/transactionsSelectors'
 
 function Transactions() {
-  const { transactions, loading, filter } = useTransactions()
+  // the selector already applies the category and type filters
+  const transactions = useSelector(selectFilteredTransactions)
+  const loading = useSelector(selectIsLoading)
 
   if (loading) {
     return <PageMessage>Loading...</PageMessage>
   }
 
-  // the filtered list is worked out while rendering, it is not stored
-  const visibleTransactions =
-    filter === 'All' ? transactions : transactions.filter((t) => t.category === filter)
-
-  return <TransactionList transactions={visibleTransactions} />
+  return <TransactionList transactions={transactions} />
 }
 
 export default Transactions
