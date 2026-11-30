@@ -1,77 +1,216 @@
 import { useState } from 'react'
+import { useTransactions } from '../../context/TransactionsContext'
+import useTotals from '../../hooks/useTotals'
 import { categories } from '../../data'
+import { validate } from '../../validate'
 import { getToday } from '../../utils'
-import './TransactionForm.css'
+
+// a blank form. Type and category start empty so the "required" errors can show.
+function getEmptyForm() {
+  return { title: '', amount: '', type: '', category: '', date: getToday() }
+}
+
+const inputStyle =
+  'h-11 w-full rounded-field border bg-input px-3 text-base md:h-11.5 md:px-4.5 placeholder:text-placeholder focus:outline-2 focus:outline-offset-1 focus:outline-brand'
+
+// the red message under a field (shows nothing when there is no message)
+function FieldError({ id, message }) {
+  if (!message) return null
+  return (
+    <p id={id} className="text-xs text-expense md:text-sm">
+      {message}
+    </p>
+  )
+}
 
 function TransactionForm({ onAdd }) {
-  const [title, setTitle] = useState('')
-  const [amount, setAmount] = useState('')
-  const [type, setType] = useState('expense')
-  const [category, setCategory] = useState('Food')
-  const [date, setDate] = useState(getToday())
-  const [error, setError] = useState('')
+  const { transactions, loading } = useTransactions()
+  const { balance } = useTotals(transactions)
+
+  const [form, setForm] = useState(getEmptyForm)
+  const [errors, setErrors] = useState({})
+  const [saving, setSaving] = useState(false)
+
+  // red border when the field has an error
+  function borderFor(name) {
+    return errors[name] ? 'border-expense' : 'border-field'
+  }
+
+  // bonus: warn when an expense is bigger than the money we have
+  const amountNumber = Number(form.amount)
+  const makesBalanceNegative =
+    !loading && form.type === 'expense' && amountNumber > 0 && amountNumber > balance
+
+  function updateField(name, value) {
+    setForm({ ...form, [name]: value })
+
+    // typing removes the old error of that field. It is checked again on blur and on submit.
+    const newErrors = { ...errors, [name]: undefined }
+    if (name === 'type') {
+      newErrors.category = undefined // the category error depends on the type
+    }
+    setErrors(newErrors)
+  }
+
+  function handleChange(e) {
+    updateField(e.target.name, e.target.value)
+  }
+
+  // when the user leaves a field, check only that field
+  function handleBlur(e) {
+    const name = e.target.name
+    setErrors({ ...errors, [name]: validate(form)[name] })
+  }
 
   async function handleSubmit(e) {
     e.preventDefault()
 
-    if (title.trim() === '' || Number(amount) <= 0 || date === '') {
-      setError('Please enter a title, an amount above 0 and a date.')
+    // validate BEFORE calling the API, so nothing wrong is saved
+    const newErrors = validate(form)
+    setErrors(newErrors)
+    if (Object.keys(newErrors).length > 0) {
       return
     }
 
-    const saved = await onAdd({ title: title.trim(), amount: Number(amount), type, category, date })
-    if (!saved) {
-      return // the server failed, keep what the user typed
+    setSaving(true)
+    const saved = await onAdd({
+      title: form.title.trim(),
+      amount: Number(form.amount),
+      type: form.type,
+      category: form.category,
+      date: form.date,
+    })
+    setSaving(false)
+
+    // clear the form and the errors only when the save worked
+    if (saved) {
+      setForm(getEmptyForm())
+      setErrors({})
     }
-    setTitle('')
-    setAmount('')
-    setType('expense')
-    setCategory('Food')
-    setDate(getToday())
-    setError('')
   }
+
   return (
-    <form className="form-card" onSubmit={handleSubmit}>
-      <h2 className="form-card__title">Add transaction</h2>
+    <form
+      noValidate
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-3.5 rounded-card border border-line bg-white p-4 md:gap-4 md:p-6"
+    >
+      <h2 className="text-xl font-semibold md:text-2xl">Add transaction</h2>
 
-      <div className="field">
-        <label htmlFor="title">Title</label>
-        <input   id="title" type="text" placeholder="e.g. Lunch"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}/>
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <label htmlFor="title" className="text-sm text-muted md:text-base">Title</label>
+        <input
+          id="title"
+          name="title"
+          type="text"
+          placeholder="e.g. Lunch"
+          value={form.title}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          aria-invalid={Boolean(errors.title)}
+          aria-describedby="title-error"
+          className={`${inputStyle} ${borderFor('title')}`}
+        />
+        <FieldError id="title-error" message={errors.title} />
       </div>
 
-      <div className="field">
-        <label htmlFor="amount">Amount (₹)</label>
-        <input id="amount" type="number" placeholder="0" value={amount} onChange={(e) => setAmount(e.target.value)} />
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <label htmlFor="amount" className="text-sm text-muted md:text-base">Amount (₹)</label>
+        <input
+          id="amount"
+          name="amount"
+          type="text"
+          inputMode="decimal"
+          placeholder="0"
+          value={form.amount}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          aria-invalid={Boolean(errors.amount)}
+          aria-describedby="amount-error"
+          className={`${inputStyle} ${borderFor('amount')}`}
+        />
+        <FieldError id="amount-error" message={errors.amount} />
+        {!errors.amount && makesBalanceNegative && (
+          <p className="text-xs text-amber-700 md:text-sm">This will make your balance negative</p>
+        )}
       </div>
 
-      <div className="field">
-        <span className="field__label">Type</span>
-        <div className="type-toggle">
-          <button type="button"
-            className={type === 'income' ? 'type-toggle__btn type-toggle__btn--income' : 'type-toggle__btn'}
-            onClick={() => setType('income')}> Income</button>
-          <button type="button"
-            className={type === 'expense' ? 'type-toggle__btn type-toggle__btn--expense' : 'type-toggle__btn'}
-            onClick={() => setType('expense')} > Expense</button> </div></div>
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <span className="text-sm text-muted md:text-base">Type</span>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            aria-pressed={form.type === 'income'}
+            onClick={() => updateField('type', 'income')}
+            className={`h-10 cursor-pointer rounded-field border text-sm md:text-base ${
+              form.type === 'income' ? 'border-income bg-income-soft text-income' : `bg-white ${borderFor('type')}`
+            }`}
+          >
+            Income
+          </button>
+          <button
+            type="button"
+            aria-pressed={form.type === 'expense'}
+            onClick={() => updateField('type', 'expense')}
+            className={`h-10 cursor-pointer rounded-field border text-sm md:text-base ${
+              form.type === 'expense' ? 'border-expense bg-expense-soft text-expense' : `bg-white ${borderFor('type')}`
+            }`}
+          >
+            Expense
+          </button>
+        </div>
+        <FieldError id="type-error" message={errors.type} />
+      </div>
 
-      <div className="form-card__row">
-        <div className="field">
-          <label htmlFor="category">Category</label>
-          <select id="category" value={category} onChange={(e) => setCategory(e.target.value)}>
+      <div className="grid grid-cols-2 gap-3">
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <label htmlFor="category" className="text-sm text-muted md:text-base">Category</label>
+          <select
+            id="category"
+            name="category"
+            value={form.category}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            aria-invalid={Boolean(errors.category)}
+            aria-describedby="category-error"
+            className={`${inputStyle} ${borderFor('category')}`}
+          >
+            <option value="">Select</option>
             {categories.map((c) => (
-              <option key={c} value={c}> {c}</option> ))}
-          </select></div>
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+          <FieldError id="category-error" message={errors.category} />
+        </div>
 
-        <div className="field">
-          <label htmlFor="date">Date</label>
-          <input id="date" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-        </div></div>
+        <div className="flex min-w-0 flex-col gap-1.5">
+          <label htmlFor="date" className="text-sm text-muted md:text-base">Date</label>
+          <input
+            id="date"
+            name="date"
+            type="date"
+            value={form.date}
+            onChange={handleChange}
+            onBlur={handleBlur}
+            aria-invalid={Boolean(errors.date)}
+            aria-describedby="date-error"
+            className={`${inputStyle} ${borderFor('date')}`}
+          />
+          <FieldError id="date-error" message={errors.date} />
+        </div>
+      </div>
 
-      {error && <p className="form-card__error">{error}</p>}
-
-      <button type="submit" className="form-card__submit">Add Transaction</button>
+      <button
+        type="submit"
+        disabled={saving}
+        className="h-11 cursor-pointer rounded-field bg-brand text-base font-medium text-white disabled:cursor-not-allowed disabled:opacity-60 md:text-lg"
+      >
+        {saving ? 'Saving...' : 'Add Transaction'}
+      </button>
     </form>
-  )}
+  )
+}
+
 export default TransactionForm

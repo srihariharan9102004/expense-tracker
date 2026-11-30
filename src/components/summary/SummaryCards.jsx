@@ -8,10 +8,16 @@ function SummaryCards() {
   const { income, expense, balance } = useTotals(transactions)
 
   return (
-    <section className="summary">
+    <section className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
       <SummaryCard label="Total income" amount={income} variant="income" />
       <SummaryCard label="Total expense" amount={expense} variant="expense" />
-      <SummaryCard label="Balance" amount={balance} variant={balance < 0 ? 'negative' : 'balance'} />
+      {/* on a phone the balance goes first and takes the full width */}
+      <SummaryCard
+        label="Balance"
+        amount={balance}
+        variant={balance < 0 ? 'negative' : 'balance'}
+        className="order-first col-span-2 md:order-none md:col-span-1"
+      />
     </section>
   )
 }

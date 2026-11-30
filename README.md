@@ -1,6 +1,6 @@
 # Expense Tracker
 
-React + Vite expense tracker with React Router (Phase 4), Context + custom hooks (Phase 5), an API (json-server) and a small AI
+React + Vite expense tracker with React Router (Phase 4), Context + custom hooks (Phase 5), form validation + Tailwind CSS (Phase 6), an API (json-server) and a small AI
 assistant (bottom right) that runs on a model trained from scratch.
 
 ## Run it (two terminals)
@@ -28,6 +28,25 @@ The API address is in the `.env` file (`VITE_API_URL`).
 | `hooks/useTotals.js` | `useTotals(transactions)` returns income, expense, balance and categoryTotals |
 | `hooks/useLocalStorage.js` | like useState, but saved in localStorage (remembers the selected filter) |
 | `hooks/useTransactionById.js` | loads one transaction by id for the detail page |
+
+## Form validation (Phase 6)
+`src/validate.js` has `validate(form)`, which returns an object with one message per wrong field.
+`TransactionForm` keeps `form` and `errors` in state, checks the form on submit and when a field
+is left (onBlur), and only calls the API when `errors` is empty.
+
+| Field | Rule |
+|---|---|
+| Title | required, at least 3 characters (trimmed) |
+| Amount | more than 0, up to 10,00,000, at most 2 decimal places |
+| Type | Income or Expense must be chosen |
+| Category | required; Salary only with Income |
+| Date | required, not in the future |
+
+Bonus: a warning "This will make your balance negative" shows when an expense is bigger than the balance.
+
+## Tailwind
+Styling is Tailwind only. `src/index.css` imports Tailwind and holds the design colours in an
+`@theme` block (so we write `bg-brand`, `text-income`, `rounded-card` instead of copying hex codes).
 
 ## Train the AI
 ```bash

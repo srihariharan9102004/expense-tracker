@@ -9,17 +9,20 @@ import Reports from './pages/Reports'
 import NotFound from './pages/NotFound'
 import { useTransactions } from './context/TransactionsContext'
 import { getMonthLabel } from './utils'
-import './App.css'
 
 function App() {
   const { error } = useTransactions()
 
   return (
-    <div className="app">
+    <div className="flex min-h-screen flex-col">
       <Header title="Expense" accent="Tracker" month={getMonthLabel()} />
 
-      <main className="container">
-        {error && <p className="app__error">{error}</p>}
+      <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 pt-4 pb-24 md:gap-10 md:px-8 md:pt-10 md:pb-6">
+        {error && (
+          <p className="rounded-field border border-expense bg-expense-soft px-4 py-3 text-sm text-expense md:text-base">
+            {error}
+          </p>
+        )}
 
         <Routes>
           <Route path="/" element={<Home />} />
