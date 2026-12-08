@@ -191,4 +191,4 @@ Read [`ai/AI_GUIDE.md`](ai/AI_GUIDE.md) to learn how it works step by step.
 
 **Srihariharan R** — [GitHub](https://github.com/srihariharan9102004)
 
-Made while learning React, one phase at a time. ⭐ If you like the project, give it a star!
+Made while learning React, one phase at a time. 
