@@ -35,7 +35,6 @@ function getTotals(list: Transaction[]): Totals {
 function filterByCategory(list: Transaction[], category: string): Transaction[] {
   return list.filter((t) => t.category === category)
 }
-
 // map
 const titles: string[] = transactions.map((t) => t.title)
 console.log('Titles:', titles)

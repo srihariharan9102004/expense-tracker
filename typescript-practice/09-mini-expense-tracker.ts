@@ -58,7 +58,6 @@ transactions = addTransaction(transactions, {
 console.log('After rent:', budgetMessage(transactions))
 const top = highestExpense(transactions)
 console.log('Highest expense:', top?.title, top?.amount)
-
 transactions = deleteTransaction(transactions, 2)
 console.log('After deleting lunch:', transactions.map((t) => t.title))
 export {}

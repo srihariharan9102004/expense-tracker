@@ -1,7 +1,7 @@
 {
   "transactions": [
     {
-      "id": 1,
+      "id": "1",
       "title": "Monthly salary",
       "amount": 12300,
       "type": "income",
@@ -9,7 +9,7 @@
       "date": "2026-11-01"
     },
     {
-      "id": 2,
+      "id": "2",
       "title": "Mobile recharge",
       "amount": 350,
       "type": "expense",
@@ -17,7 +17,7 @@
       "date": "2026-11-02"
     },
     {
-      "id": 3,
+      "id": "3",
       "title": "New shoes",
       "amount": 2000,
       "type": "expense",
@@ -25,7 +25,7 @@
       "date": "2026-11-03"
     },
     {
-      "id": 4,
+      "id": "4",
       "title": "Electricity bill",
       "amount": 1300,
       "type": "expense",
@@ -33,7 +33,7 @@
       "date": "2026-11-04"
     },
     {
-      "id": 5,
+      "id": "5",
       "title": "Petrol",
       "amount": 120,
       "type": "expense",
@@ -41,7 +41,7 @@
       "date": "2026-11-05"
     },
     {
-      "id": 6,
+      "id": "6",
       "title": "Lunch",
       "amount": 850,
       "type": "expense",
@@ -49,44 +49,76 @@
       "date": "2026-11-09"
     },
     {
-      "title": "food",
-      "amount": 200,
-      "type": "expense",
-      "category": "Food",
-      "date": "2026-11-23",
-      "id": 7
-    },
-    {
-      "title": "petrol",
-      "amount": 500,
-      "type": "expense",
-      "category": "Travel",
-      "date": "2026-11-23",
-      "id": 8
-    },
-    {
-      "title": "Sped food",
-      "amount": 100,
-      "type": "income",
-      "category": "Salary",
-      "date": "2026-11-23",
-      "id": 9
-    },
-    {
-      "title": "Food",
-      "amount": 100,
-      "type": "expense",
-      "category": "Food",
-      "date": "2026-11-23",
-      "id": 10
-    },
-    {
       "title": "Have food business",
       "amount": 500,
       "type": "income",
       "category": "Salary",
       "date": "2026-11-30",
-      "id": 12
+      "id": "12"
+    },
+    {
+      "title": "Food",
+      "amount": 200,
+      "type": "expense",
+      "category": "Food",
+      "date": "2026-12-02",
+      "id": "2DiV5Dw"
+    },
+    {
+      "title": "Have business",
+      "amount": 400,
+      "type": "income",
+      "category": "Salary",
+      "date": "2026-12-02",
+      "id": "eZv5RZI"
+    },
+    {
+      "title": "Have bonus",
+      "amount": 5000,
+      "type": "income",
+      "category": "Salary",
+      "date": "2026-12-02",
+      "id": "bh1xUsf"
+    },
+    {
+      "title": "And have making",
+      "amount": 200,
+      "type": "income",
+      "category": "Salary",
+      "date": "2026-12-02",
+      "id": "6vJFahR"
+    },
+    {
+      "title": "Income",
+      "amount": 20,
+      "type": "income",
+      "category": "Salary",
+      "date": "2026-12-02",
+      "id": "7JKFjuS"
+    },
+    {
+      "title": "Have business",
+      "amount": 400,
+      "type": "income",
+      "category": "Salary",
+      "date": "2026-12-02",
+      "id": "7avWG28"
+    },
+    {
+      "title": "Food",
+      "amount": 200,
+      "type": "expense",
+      "category": "Food",
+      "date": "2026-12-02",
+      "id": "zkQMbRv"
+    },
+    {
+      "title": "Food",
+      "amount": 200,
+      "type": "expense",
+      "category": "Food",
+      "date": "2026-12-02",
+      "id": "OeFs8bY"
     }
   ]
 }
