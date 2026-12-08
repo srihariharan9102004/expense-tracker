@@ -119,6 +119,14 @@
       "category": "Food",
       "date": "2026-12-02",
       "id": "OeFs8bY"
+    },
+    {
+      "title": "lunch",
+      "amount": 300,
+      "type": "expense",
+      "category": "Food",
+      "date": "2026-12-08",
+      "id": "Q6JVROS"
     }
   ]
 }
