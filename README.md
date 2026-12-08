@@ -1,19 +1,12 @@
 <div align="center">
 
 # 💰 Expense Tracker
+ **https://expense-tracker-1-3pn5.onrender.com/**
 
 **Track Your income and expenses, see where your money goes, and ask a small AI assistant to do the work for you.**
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
-![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-2-764ABC?logo=redux&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
-![React Router](https://img.shields.io/badge/React_Router-7-CA4245?logo=reactrouter&logoColor=white)
-Built step by step in **8 phases** of a React training, from a static page to a typed Redux app.
 </div>
 ---
-## Screenshots
 
 ### Desktop
 
